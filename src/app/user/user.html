@@ -1,0 +1,27 @@
+<section>
+
+    <p>¿Estás logueado? {{ isLoggedIn ? 'Sí.' : 'No.' }}</p>
+
+    @if (isLoggedIn) {
+    <p>Bienvenido, {{ username }}!</p>
+    <img 
+        (click)="greetUser()"
+        (click)="isLoggedIn = false"
+        alt="photo" 
+        src="https://github.com/sebastianNugra.png">
+    }@else {
+    <p>Por favor, inicia sesión.</p>
+    <button (click)="isLoggedIn = true"> Iniciar sesión </button>
+    }
+
+    <br>
+
+    <app-games 
+    (addFavoriteEvent)="getFavorite($event)"
+    [username]="username">
+    </app-games>
+
+    @if (favGame != '') {
+        <p>Tu juego favorito es: {{ favGame }}</p>
+    }
+</section>
